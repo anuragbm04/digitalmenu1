@@ -1,0 +1,166 @@
+ <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Anurag Family Restaurant - Royal Edition</title><script src="https://cdn.tailwindcss.com"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style> :root { --royal-green: #064e3b; --royal-gold: #b45309; --paper-cream: #fffbeb; } body { font-family: 'Lato', sans-serif; background-color: var(--paper-cream); color: #1f2937; overflow-x: hidden; } h1, h2, h3, h4, .serif-font { font-family: 'Cormorant Garamond', serif; } #hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.6; pointer-events: none; } .paper-texture { background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23b45309' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E"); } .menu-item-row { display: flex; align-items: baseline; justify-content: space-between; position: relative; margin-bottom: 1.5rem; transition: transform 0.2s ease; } .menu-item-row:hover { transform: translateX(10px); } .menu-dots { flex: 1; border-bottom: 2px dotted #d1d5db; margin: 0 1rem; position: relative; top: -5px; } .nav-underline::after { content: ''; display: block; width: 0; height: 2px; background: var(--royal-gold); transition: width 0.3s; } .nav-underline:hover::after { width: 100%; } .cat-btn.active { background-color: var(--royal-green); color: white; border-color: var(--royal-green); } nav { transition: all 0.3s ease; } nav.scrolled { background-color: rgba(255, 251, 235, 0.95); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); padding-top: 0.5rem; padding-bottom: 0.5rem; } </style></head><body class="paper-texture"><nav id="navbar" class="fixed w-full z-50 top-0 py-4 px-6 md:px-12 flex justify-between items-center text-emerald-900 bg-transparent"><div class="flex items-center gap-2"><div class="w-10 h-10 border-2 border-emerald-800 rounded-full flex items-center justify-center"><span class="serif-font font-bold text-xl">A</span></div><div class="leading-tight"><h1 class="serif-font font-bold text-xl tracking-wide uppercase">Anurag</h1><span class="text-[10px] tracking-[0.2em] uppercase block">Family Restaurant</span></div></div><div class="hidden md:flex space-x-8 font-semibold text-sm tracking-wide"><a href="#hero" class="nav-underline py-1">HOME</a><a href="#about" class="nav-underline py-1">STORY</a><a href="#menu" class="nav-underline py-1">MENU</a><a href="#reservations" class="nav-underline py-1">RESERVE</a></div><button class="md:hidden text-2xl" onclick="toggleMenu()"><i class="fa-solid fa-bars-staggered"></i></button></nav><div id="mobile-drawer" class="fixed inset-y-0 right-0 w-64 bg-emerald-900 text-cream transform translate-x-full transition-transform duration-300 z-[60] p-8 flex flex-col justify-center space-y-8 shadow-2xl"><button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-2xl"><i class="fa-solid fa-times"></i></button><a href="#hero" onclick="toggleMenu()" class="text-2xl serif-font text-amber-100 border-b border-emerald-700 pb-2">Home</a><a href="#about" onclick="toggleMenu()" class="text-2xl serif-font text-amber-100 border-b border-emerald-700 pb-2">Story</a><a href="#menu" onclick="toggleMenu()" class="text-2xl serif-font text-amber-100 border-b border-emerald-700 pb-2">Menu</a><a href="#reservations" onclick="toggleMenu()" class="text-2xl serif-font text-amber-100 border-b border-emerald-700 pb-2">Reserve</a></div><section id="hero" class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#f8f5e6] to-[#ebe5ce]"><div id="hero-canvas"></div><div class="relative z-10 text-center px-4 max-w-4xl"><h3 id="royal-greeting" class="serif-font text-2xl md:text-3xl text-emerald-800/80 italic mb-4">Welcome</h3><div class="mb-4 inline-block border-b-2 border-amber-600 pb-1"><span class="uppercase tracking-[0.4em] text-xs font-bold text-amber-700">Established 2010 • Azamgarh</span></div><h1 class="serif-font text-6xl md:text-8xl text-emerald-900 font-bold mb-6 leading-none"> Savor the <br/><span class="italic text-amber-600 font-light">Art of Spice</span></h1><p class="text-gray-600 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light leading-relaxed"> A culinary journey through the royal kitchens of India, served in the heart of Azamgarh. </p><div class="flex flex-col md:flex-row gap-4 justify-center"><a href="#menu" class="bg-emerald-900 text-white px-8 py-3 rounded-none hover:bg-emerald-800 transition-colors uppercase tracking-widest text-xs font-bold border border-emerald-900"> View Full Menu </a><a href="#reservations" class="bg-transparent text-emerald-900 px-8 py-3 rounded-none hover:bg-emerald-900 hover:text-white transition-colors uppercase tracking-widest text-xs font-bold border border-emerald-900"> Book A Table </a></div></div></section><section id="about" class="py-20 px-6 md:px-12 bg-white"><div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12"><div class="md:w-1/2 relative"><div class="absolute -top-4 -left-4 w-full h-full border-2 border-amber-600/30 z-0"></div><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Restaurant Interior" class="relative z-10 w-full shadow-xl grayscale hover:grayscale-0 transition-all duration-700"></div><div class="md:w-1/2"><h3 class="serif-font text-4xl text-emerald-900 mb-4">A Family Tradition</h3><p class="text-gray-600 mb-6 leading-relaxed"> At Anurag Family Restaurant, we believe that food is more than just sustenance; it is a celebration of heritage. Located in the bustling streets of Azamgarh, we bring you recipes passed down through generations. </p><div class="flex gap-8"><div class="text-center"><i class="fa-solid fa-leaf text-2xl text-amber-600 mb-2"></i><p class="text-xs uppercase tracking-wider font-bold">Organic</p></div><div class="text-center"><i class="fa-solid fa-fire-burner text-2xl text-amber-600 mb-2"></i><p class="text-xs uppercase tracking-wider font-bold">Authentic</p></div><div class="text-center"><i class="fa-solid fa-wine-glass text-2xl text-amber-600 mb-2"></i><p class="text-xs uppercase tracking-wider font-bold">Premium</p></div></div></div></div></section><section id="menu" class="py-20 px-4 md:px-12 bg-[#fffbeb]"><div class="max-w-5xl mx-auto"><div class="text-center mb-16"><span class="text-amber-600 text-4xl serif-font italic">Our Selections</span><h2 class="text-5xl font-bold text-emerald-900 mt-2 serif-font">The Menu</h2><div class="flex justify-center flex-wrap gap-4 mt-8"><button onclick="filterMenu('all')" class="cat-btn active px-6 py-2 border border-emerald-900/20 rounded-full text-xs font-bold uppercase tracking-widest transition-all" data-id="all">All</button><button onclick="filterMenu('starters')" class="cat-btn px-6 py-2 border border-emerald-900/20 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-emerald-50 transition-all" data-id="starters">Starters</button><button onclick="filterMenu('mains')" class="cat-btn px-6 py-2 border border-emerald-900/20 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-emerald-50 transition-all" data-id="mains">Mains</button><button onclick="filterMenu('breads')" class="cat-btn px-6 py-2 border border-emerald-900/20 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-emerald-50 transition-all" data-id="breads">Breads</button></div></div><div class="bg-white p-8 md:p-12 shadow-2xl shadow-gray-200 border border-gray-100 max-w-4xl mx-auto relative"><div class="absolute top-0 right-0 w-16 h-16 border-t-4 border-r-4 border-emerald-900/20"></div><div class="absolute bottom-0 left-0 w-16 h-16 border-b-4 border-l-4 border-emerald-900/20"></div><div class="grid md:grid-cols-2 gap-x-12 gap-y-8" id="menu-container"><div class="menu-item group starters w-full"><div class="menu-item-row text-emerald-900"><h4 class="font-bold text-lg serif-font">Paneer Tikka</h4><div class="menu-dots"></div><span class="font-bold">₹220</span></div><p class="text-xs text-gray-500 uppercase tracking-wide">Cottage cheese / Yogurt / Tandoor Spices</p></div><div class="menu-item group starters w-full"><div class="menu-item-row text-emerald-900"><h4 class="font-bold text-lg serif-font">Dahi Kebab</h4><div class="menu-dots"></div><span class="font-bold">₹190</span></div><p class="text-xs text-gray-500 uppercase tracking-wide">Hung Curd / Cardamom / Pan Fried</p></div><div class="menu-item group mains w-full"><div class="menu-item-row text-emerald-900"><h4 class="font-bold text-lg serif-font">Shahi Paneer</h4><div class="menu-dots"></div><span class="font-bold">₹280</span></div><p class="text-xs text-gray-500 uppercase tracking-wide">Cashew Gravy / Cream / Saffron</p></div><div class="menu-item group mains w-full"><div class="menu-item-row text-emerald-900"><h4 class="font-bold text-lg serif-font">Dal Makhani</h4><div class="menu-dots"></div><span class="font-bold">₹240</span></div><p class="text-xs text-gray-500 uppercase tracking-wide">Black Lentils / Butter / Slow Cooked</p></div><div class="menu-item group mains w-full"><div class="menu-item-row text-emerald-900"><h4 class="font-bold text-lg serif-font">Malai Kofta</h4><div class="menu-dots"></div><span class="font-bold">₹260</span></div><p class="text-xs text-gray-500 uppercase tracking-wide">Potato Dumplings / White Gravy / Dry Fruits</p></div><div class="menu-item group breads w-full"><div class="menu-item-row text-emerald-900"><h4 class="font-bold text-lg serif-font">Garlic Naan</h4><div class="menu-dots"></div><span class="font-bold">₹55</span></div><p class="text-xs text-gray-500 uppercase tracking-wide">Clay Oven / Minced Garlic / Butter</p></div><div class="menu-item group breads w-full"><div class="menu-item-row text-emerald-900"><h4 class="font-bold text-lg serif-font">Lachha Paratha</h4><div class="menu-dots"></div><span class="font-bold">₹45</span></div><p class="text-xs text-gray-500 uppercase tracking-wide">Layered Wheat Bread / Crispy</p></div></div></div></div></section><section id="reservations" class="bg-emerald-900 text-amber-50 py-20"><div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-0"><div class="h-96 w-full relative grayscale hover:grayscale-0 transition-all duration-500"><iframe width="100%" height="100%" style="border:0" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=Azamgarh%2C%20Uttar%20Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe></div><div class="bg-emerald-800 p-12 flex flex-col justify-center"><h2 class="serif-font text-4xl mb-6 text-white">Visit Us</h2><div class="space-y-6"><div class="flex gap-4"><i class="fa-solid fa-map-location text-amber-500 mt-1"></i><div><h5 class="font-bold text-amber-100 uppercase tracking-wider text-sm">Location</h5><p class="text-emerald-100 font-light">Civil Lines, Near Chowk, Azamgarh, UP - 276001</p></div></div><div class="flex gap-4"><i class="fa-solid fa-phone text-amber-500 mt-1"></i><div><h5 class="font-bold text-amber-100 uppercase tracking-wider text-sm">Reservations</h5><p class="text-emerald-100 font-light">+91 9616145864</p></div></div><div class="flex gap-4"><i class="fa-solid fa-clock text-amber-500 mt-1"></i><div><h5 class="font-bold text-amber-100 uppercase tracking-wider text-sm">Opening Hours</h5><p class="text-emerald-100 font-light">Daily: 11:00 AM - 11:00 PM</p></div></div></div></div></div></section><footer class="bg-emerald-950 text-emerald-700 py-8 text-center text-sm uppercase tracking-widest"> © 2025 Anurag Family Restaurant. All Rights Reserved. </footer>
+
+    <script>
+        // --- ADDED GREETING LOGIC HERE ---
+        function updateRoyalGreeting() {
+            const hour = new Date().getHours();
+            const greetingEl = document.getElementById('royal-greeting');
+            let greeting = "Welcome";
+
+            if (hour >= 5 && hour < 12) greeting = "Good Morning";
+            else if (hour >= 12 && hour < 17) greeting = "Good Afternoon";
+            else if (hour >= 17 && hour < 23) greeting = "Good Evening";
+            
+            if(greetingEl) greetingEl.innerText = greeting;
+        }
+        updateRoyalGreeting();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const drawer = document.getElementById('mobile-drawer');
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // Menu Filtering
+        function filterMenu(category) {
+            // Button Styling
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => {
+                if (btn.dataset.id === category) {
+                    btn.classList.add('active', 'bg-emerald-900', 'text-white', 'border-emerald-900');
+                    btn.classList.remove('hover:bg-emerald-50');
+                } else {
+                    btn.classList.remove('active', 'bg-emerald-900', 'text-white', 'border-emerald-900');
+                    btn.classList.add('hover:bg-emerald-50');
+                }
+            });
+
+            // Item Filtering
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                    // Trigger fade in
+                    item.style.opacity = '0';
+                    setTimeout(() => item.style.opacity = '1', 50);
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // --- 3D Animation: Floating Spice Spheres ---
+        function init3D() {
+            const container = document.getElementById('hero-canvas');
+            const scene = new THREE.Scene();
+            
+            // Camera
+            const camera = new THREE.PerspectiveCamera(75, container.offsetWidth / container.offsetHeight, 0.1, 1000);
+            camera.position.z = 5;
+
+            // Renderer
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.offsetWidth, container.offsetHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Objects: Abstract Spheres representing Spices
+            const geometry = new THREE.IcosahedronGeometry(1, 0);
+            
+            // Gold Material (Turmeric)
+            const matGold = new THREE.MeshPhongMaterial({ 
+                color: 0xd97706, 
+                shininess: 10,
+                flatShading: true 
+            });
+
+            // Red Material (Chili)
+            const matRed = new THREE.MeshPhongMaterial({ 
+                color: 0x9f1239, 
+                shininess: 10, 
+                flatShading: true 
+            });
+
+            // Green Material (Cardamom)
+            const matGreen = new THREE.MeshPhongMaterial({ 
+                color: 0x064e3b, 
+                shininess: 10, 
+                flatShading: true 
+            });
+
+            const shapes = [];
+
+            // Helper to create shape
+            function createShape(material, x, y, scale, speed) {
+                const mesh = new THREE.Mesh(geometry, material);
+                mesh.position.set(x, y, 0);
+                mesh.scale.set(scale, scale, scale);
+                scene.add(mesh);
+                shapes.push({ mesh, speed, initialY: y });
+            }
+
+            // Create floating elements
+            createShape(matGold, 3, 2, 0.5, 0.005);
+            createShape(matRed, -3, -1, 0.7, 0.003);
+            createShape(matGreen, 4, -2, 0.4, 0.004);
+            createShape(matGold, -4, 2, 0.3, 0.006);
+            createShape(matRed, 0, 3, 0.2, 0.002);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(5, 5, 5);
+            scene.add(directionalLight);
+
+            // Animation Loop
+            function animate() {
+                requestAnimationFrame(animate);
+
+                const time = Date.now() * 0.001;
+
+                shapes.forEach((item, index) => {
+                    // Rotate
+                    item.mesh.rotation.x += 0.01;
+                    item.mesh.rotation.y += 0.01;
+
+                    // Float up and down
+                    item.mesh.position.y = item.initialY + Math.sin(time + index) * 0.5;
+                });
+
+                // Gentle Camera Sway
+                camera.position.x = Math.sin(time * 0.2) * 0.2;
+                camera.lookAt(0,0,0);
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            // Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = container.offsetWidth / container.offsetHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.offsetWidth, container.offsetHeight);
+            });
+        }
+
+        window.onload = init3D;
+    </script>
+</body>
+</html>
